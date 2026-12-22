@@ -1,10 +1,8 @@
-# Project 7 - Task App
 
-Submitted by: Stacey Annan
 
 This app is a simple task manager that lets users create, edit, and delete tasks, each with a title, note, and due date. It uses a tab bar for navigation between a task list and a calendar view, and stores tasks locally on the device.
 
-Time spent: 2 hours spent in total
+
 
 ## Required Features
 
@@ -24,9 +22,7 @@ The following **additional** features are implemented:
 - [ ] User can edit tasks by tapping on the task in the feed view
 - [ ] List anything else that you can get done to improve the app functionality!
 
-## Video Walkthrough
 
-Youtube: https://youtu.be/QlrwTPia1uo
 
 ## Notes
 
