@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "CB602B9429247359006C6727"
-               BuildableName = "ios101-project7-task.app"
-               BlueprintName = "ios101-project7-task"
-               ReferencedContainer = "container:ios101-project7-task.xcodeproj">
+               BuildableName = "Taskapp.app"
+               BlueprintName = "Taskapp"
+               ReferencedContainer = "container:Taskapp.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -44,9 +44,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "CB602B9429247359006C6727"
-            BuildableName = "ios101-project7-task.app"
-            BlueprintName = "ios101-project7-task"
-            ReferencedContainer = "container:ios101-project7-task.xcodeproj">
+            BuildableName = "Taskapp.app"
+            BlueprintName = "Taskapp"
+            ReferencedContainer = "container:Taskapp.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,9 +61,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "CB602B9429247359006C6727"
-            BuildableName = "ios101-project7-task.app"
-            BlueprintName = "ios101-project7-task"
-            ReferencedContainer = "container:ios101-project7-task.xcodeproj">
+            BuildableName = "Taskapp.app"
+            BlueprintName = "Taskapp"
+            ReferencedContainer = "container:Taskapp.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
