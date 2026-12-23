@@ -12,6 +12,9 @@ class CalendarViewController: UIViewController {
     // The tasks who's due dates match the current selected calendar date.
     private var selectedTasks: [Task] = []
 
+    // The calendar dates that currently show a decoration.
+    private var decoratedDates: Set<DateComponents> = []
+
     private var calendarView: UICalendarView!
 
     @IBOutlet private weak var calendarContainerView: UIView!
@@ -137,9 +140,9 @@ class CalendarViewController: UIViewController {
     // 2. Apply the same sorting logic used in the TaskListViewController table view.
     // 3. Update the selected tasks array for the current selected calendar date.
     // 4. Create an array of the task due dates by mapping each task to it's due date property.
-    // 5. Create an array of DateComponents from the due dates array.
-    // 6. Remove any duplicate date components. There will be multiple date components if there are multiple tasks with the same due date.
-    //    - ⚠️ We'll use these date components to reload the calendar view and it expects all dates to be unique or else...crash 💥
+    // 5. Create a set of DateComponents from the due dates array.
+    //    - ⚠️ We'll use these date components to reload the calendar view and it expects all dates to be unique or else...crash 💥 A set has no duplicates.
+    // 6. Include the dates that had a decoration before, so the circle goes away when a task is deleted or moved to another day.
     // 7. Reload the calendar view's date decorations for all of the task due date components.
     // 8. Reload the table view with animation.
     private func refreshTasks() {
@@ -160,17 +163,20 @@ class CalendarViewController: UIViewController {
             let selectedComponents = selection.selectedDate {
 
             selectedTasks = filterTasks(for: selectedComponents)
+        } else {
+            selectedTasks = []
         }
         // 4.
         let taskDueDates = tasks.map(\.dueDate)
         // 5.
-        var taskDueDateComponents = taskDueDates.map { dueDate in
-            Calendar.current.dateComponents([.year, .month, .weekOfMonth, .day], from: dueDate)
-        }
+        let newDates = Set(taskDueDates.map { dueDate in
+            Calendar.current.dateComponents([.year, .month, .day], from: dueDate)
+        })
         // 6.
-        taskDueDateComponents.removeDuplicates()
+        let datesToReload = decoratedDates.union(newDates)
+        decoratedDates = newDates
         // 7.
-        calendarView.reloadDecorations(forDateComponents: taskDueDateComponents, animated: false)
+        calendarView.reloadDecorations(forDateComponents: Array(datesToReload), animated: false)
         // 8.
         tableView.reloadSections(IndexSet(integer: 0), with: .automatic)
     }
@@ -264,20 +270,5 @@ extension CalendarViewController: UITableViewDataSource {
         }
         // 4.
         return cell
-    }
-}
-
-extension Array where Element: Equatable, Element: Hashable {
-
-    // A helper method to remove any duplicate values from an array.
-    // 1. Initialize a set with the given array
-    //    - Sets guarantee that all values are unique, so any duplicates are removed.
-    //    - This method is an array instance method so `self` references the array instance on which the method is being called.
-    // 2. Initialize an array from the set to arrive at an array with no duplicate values.
-    mutating func removeDuplicates() {
-        // 1.
-        let set = Set(self)
-        // 2.
-        self = Array(set)
     }
 }

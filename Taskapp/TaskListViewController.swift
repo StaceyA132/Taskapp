@@ -153,6 +153,7 @@ extension TaskListViewController: UITableViewDataSource {
     // 2. Remove the associated task from the tasks array.
     // 3. Save the updated tasks array.
     // 4. Tell the table view to delete the associated row.
+    // 5. Show the "empty state label" again if that was the last task.
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         // 1.
         if editingStyle == .delete {
@@ -162,6 +163,8 @@ extension TaskListViewController: UITableViewDataSource {
             Task.save(tasks)
             // 4.
             tableView.deleteRows(at: [indexPath], with: .automatic)
+            // 5.
+            emptyStateLabel.isHidden = !tasks.isEmpty
         }
     }
 }

@@ -41,7 +41,7 @@ class TaskComposeViewController: UIViewController {
     }
 
     // The function called when the "Done" button is tapped.
-    // 1. Make sure we have non-nil text and the text isn't empty.
+    // 1. Make sure we have non-nil text and the text isn't empty or only spaces.
     //    i. If it's nil or empty, present an alert prompting the user to enter a title.
     //    ii. Exit the funtion (i.e. return).
     // 2. Create a variable to hold the created or edited task
@@ -53,7 +53,7 @@ class TaskComposeViewController: UIViewController {
     // 6. Dismiss the TaskComposeViewController.
     @IBAction func didTapDoneButton(_ sender: Any) {
         // 1.
-        guard let title = titleField.text,
+        guard let title = titleField.text?.trimmingCharacters(in: .whitespacesAndNewlines),
               !title.isEmpty
         else {
             // i.
